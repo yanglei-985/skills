@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>景深 · 摄影与光学 | 名词三件套</title>
+<style>
+:root{
+  --ink:#1f2937; --muted:#4b5563; --bg:#fffdf7; --card:#ffffff; --line:#e5e7eb;
+  --brand:#1d4ed8; --brand-d:#1e3a8a; --orange:#c2410c; --red:#b91c1c; --green:#15803d;
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.75;
+  font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}
+main{max-width:860px; margin:0 auto; padding:24px 16px 48px}
+header h1{font-size:2rem; margin:.2em 0 .2em; line-height:1.3}
+.tag{display:inline-block; font-size:1rem; color:#fff; background:var(--brand); padding:2px 12px; border-radius:999px; vertical-align:middle; margin-left:8px; font-weight:600}
+.lead{color:var(--muted); margin:0}
+section{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin:18px 0}
+h2{font-size:1.3rem; margin:0 0 .6em; line-height:1.4}
+h3{font-size:1.1rem; margin:1em 0 .3em}
+p{margin:.4em 0}
+.oneline{font-size:1.35rem; font-weight:700; border-left:6px solid #f97316; padding-left:14px; margin:.3em 0}
+.note{font-size:1rem; color:var(--muted)}
+.key{color:var(--orange); font-weight:800}
+
+/* 按钮 */
+.btn{
+  font:inherit; font-size:1rem; min-height:44px; padding:6px 18px; border-radius:10px;
+  border:2px solid var(--brand); background:var(--brand); color:#fff; cursor:pointer; font-weight:600;
+}
+.btn:hover{background:var(--brand-d); border-color:var(--brand-d)}
+.btn.ghost{background:#fff; color:var(--brand)}
+.btn.ghost:hover{background:#eff6ff}
+.btn[aria-pressed="true"].judge{background:var(--brand-d); color:#fff}
+:focus-visible{outline:3px solid #f59e0b; outline-offset:2px}
+
+/* 动画舞台 */
+.stage{position:relative; width:100%; aspect-ratio:16/9; background:#eef2f7; border-radius:12px; overflow:hidden; border:1px solid var(--line)}
+.stage svg{position:absolute; inset:0; width:100%; height:100%; display:block}
+.ov{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:6%; opacity:0; visibility:hidden; pointer-events:none}
+.ov .big{font-size:clamp(20px,4.4vw,34px); font-weight:800; line-height:1.5; margin:0; max-width:92%}
+.ov .think{font-size:clamp(18px,3vw,24px); color:var(--brand); font-weight:700; margin-top:.6em}
+.caret{color:var(--orange); animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sub{font-size:1.15rem; text-align:center; background:#111827; color:#fff; border-radius:10px; padding:8px 12px; margin-top:10px; min-height:2.4em}
+.pills{display:flex; gap:8px; flex-wrap:wrap; list-style:none; padding:0; margin:10px 0 0}
+.pills button{font:inherit; font-size:1rem; min-height:40px; padding:2px 14px; border-radius:999px; border:2px solid var(--line); background:#fff; color:var(--ink); cursor:pointer}
+.pills button.on{border-color:#f97316; background:#fff7ed; font-weight:700}
+.controls{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px}
+.controls input[type=range]{flex:1 1 220px; min-width:180px; height:32px; accent-color:var(--brand)}
+.controls select{font:inherit; font-size:1rem; min-height:44px; border-radius:10px; border:2px solid var(--line); padding:4px 8px; background:#fff; color:var(--ink)}
+.time{font-variant-numeric:tabular-nums; color:var(--muted); min-width:7.5em}
+.static{display:none; grid-template-columns:1fr; gap:12px}
+.static article{border:2px solid var(--line); border-radius:12px; padding:14px}
+.static h3{margin:0 0 .3em}
+@media (min-width:640px){ .static{grid-template-columns:1fr 1fr} }
+body.reduced .player{display:none}
+body.reduced .static{display:grid}
+@media (prefers-reduced-motion: reduce){
+  .player{display:none}
+  .static{display:grid}
+  .caret{animation:none}
+}
+
+/* 对比图 */
+.cmp{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media (max-width:640px){ .cmp{grid-template-columns:1fr} }
+figure{margin:0; border:3px solid; border-radius:12px; padding:10px; background:#fff}
+figure.yes{border-color:#16a34a}
+figure.no{border-color:#dc2626}
+figcaption{font-weight:800; font-size:1.1rem; margin-bottom:6px}
+figure.yes figcaption{color:var(--green)}
+figure.no figcaption{color:var(--red)}
+figure svg{width:100%; height:auto; display:block; border-radius:8px}
+.diff{margin-top:12px; font-weight:700; background:#fff7ed; border-radius:10px; padding:10px 14px}
+svg text{font-family:inherit}
+.lbl{font-size:17px; font-weight:800; fill:#9a3412; text-anchor:middle}
+.lbl.bad{fill:#b91c1c}
+.lbl2{font-size:15px; font-weight:700; fill:#374151; text-anchor:middle}
+.lbl3{font-size:15px; font-weight:800; fill:#1f2937}
+
+/* 小测 */
+.choices{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0}
+.ans{background:#f0fdf4; border:2px solid #86efac; border-radius:10px; padding:10px 14px; margin-top:10px}
+textarea{width:100%; font:inherit; font-size:1rem; border:2px solid var(--line); border-radius:10px; padding:10px; min-height:84px; color:var(--ink)}
+label{font-weight:600}
+
+/* 折叠区 */
+details{border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin:10px 0; background:#fafafa}
+summary{cursor:pointer; font-weight:700; min-height:32px}
+details ol, details ul{padding-left:1.3em; margin:.4em 0}
+footer{color:var(--muted); font-size:1rem; text-align:center; margin-top:24px}
+</style>
+</head>
+<body>
+
+<!-- 共用图形素材 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="softNear" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="softFar" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+    <g id="cam">
+      <rect x="10" y="-8" width="16" height="10" rx="2" fill="#374151"/>
+      <rect width="48" height="32" rx="6" fill="#374151"/>
+      <circle cx="48" cy="16" r="10" fill="#93c5fd" stroke="#1f2937" stroke-width="3"/>
+    </g>
+    <g id="tree">
+      <rect x="-4.5" y="-42" width="9" height="42" fill="#92400e"/>
+      <circle cx="0" cy="-54" r="24" fill="#22c55e"/>
+    </g>
+    <g id="flw">
+      <line x1="0" y1="8" x2="0" y2="50" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="0" cy="-11" r="7.5" fill="#ef4444"/>
+      <circle cx="10.5" cy="-3.5" r="7.5" fill="#ef4444"/>
+      <circle cx="6.5" cy="9" r="7.5" fill="#ef4444"/>
+      <circle cx="-6.5" cy="9" r="7.5" fill="#ef4444"/>
+      <circle cx="-10.5" cy="-3.5" r="7.5" fill="#ef4444"/>
+      <circle cx="0" cy="0" r="5" fill="#facc15"/>
+    </g>
+    <g id="mtn">
+      <polygon points="-52,0 0,-88 52,0" fill="#94a3b8"/>
+      <polygon points="-12,-68 0,-88 12,-68 0,-62" fill="#ffffff"/>
+    </g>
+  </defs>
+</svg>
+
+<main>
+  <!-- 标题 -->
+  <header>
+    <h1>景深 <span class="tag">摄影 · 物理光学</span></h1>
+    <p class="lead">名词三件套：定义 · 对比图 · 动画短片 · 小测</p>
+  </header>
+
+  <!-- 一句话定义 -->
+  <section aria-labelledby="h-def">
+    <h2 id="h-def">一句话定义</h2>
+    <p class="oneline">景深是照片里，对准的东西前后<span class="key">看着清楚的距离</span>。</p>
+  </section>
+
+  <!-- 动画短片 -->
+  <section aria-labelledby="h-video">
+    <h2 id="h-video">动画短片</h2>
+
+    <div class="player">
+      <div class="stage" id="stage" role="region" aria-label="景深动画短片，按空格键播放或暂停" tabindex="0">
+        <svg viewBox="0 0 400 225" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="aNear" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur id="fgNear" stdDeviation="3"/></filter>
+            <filter id="aFar" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur id="fgFar" stdDeviation="4"/></filter>
+            <clipPath id="scr"><rect x="143" y="26" width="114" height="172" rx="8"/></clipPath>
+          </defs>
+          <rect width="400" height="225" fill="#eef2f7"/>
+
+          <!-- 第1幕：手机里的照片 -->
+          <g id="s1">
+            <rect x="133" y="10" width="134" height="205" rx="20" fill="#111827"/>
+            <g clip-path="url(#scr)">
+              <rect x="143" y="26" width="114" height="172" fill="#bfdbfe"/>
+              <rect x="143" y="150" width="114" height="48" fill="#bbf7d0"/>
+              <use href="#mtn" x="228" y="150" filter="url(#softFar)"/>
+              <use href="#tree" x="165" y="152" filter="url(#softNear)"/>
+              <g transform="translate(200 122) scale(1.5)"><use href="#flw"/></g>
+            </g>
+            <rect x="182" y="16" width="36" height="5" rx="2.5" fill="#374151"/>
+            <g id="qmark" transform="translate(322 104) scale(0)">
+              <circle r="26" fill="#f97316"/>
+              <text y="12" text-anchor="middle" font-size="34" font-weight="800" fill="#ffffff">?</text>
+            </g>
+          </g>
+
+          <!-- 第2幕：侧面示意 -->
+          <g id="s2" style="opacity:0">
+            <g transform="translate(0 20)">
+              <rect y="160" width="400" height="45" fill="#e7f3e2"/>
+              <use href="#cam" x="12" y="112"/>
+              <use href="#tree" x="120" y="160" filter="url(#aNear)"/>
+              <use href="#flw" x="210" y="110"/>
+              <use href="#mtn" x="342" y="160" filter="url(#aFar)"/>
+              <rect id="bandGood" x="210" y="46" width="0" height="144" rx="8" fill="rgba(249,115,22,.2)" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text id="bandGoodLbl" x="217" y="34" class="lbl">✓ 景深</text>
+              <rect id="bandBad" x="288" y="46" width="0" height="144" rx="8" fill="rgba(220,38,38,.16)" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <text id="bandBadLbl" x="342" y="34" class="lbl bad" style="opacity:0">✗ 背景模糊</text>
+            </g>
+            <g id="aperture" transform="translate(40 40)" style="opacity:0">
+              <circle r="20" fill="#1f2937"/>
+              <circle id="apHole" r="17" fill="#fde68a"/>
+              <text id="apTxt" x="28" y="6" class="lbl3">光圈大</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- 第3幕：定义逐字出现 -->
+        <div class="ov" id="ov3" aria-hidden="true"><p class="big" id="defText"></p></div>
+        <!-- 第4幕：反思 -->
+        <div class="ov" id="ov4" aria-hidden="true">
+          <div>
+            <p class="big">手机人像照的景深，<br>是深还是浅？</p>
+            <p class="think" id="thinkDots">想一想</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="sub" id="subtitle" aria-live="polite">拍花时，为什么后面变糊了？</p>
+
+      <ol class="pills" aria-label="跳到某一幕">
+        <li><button type="button" data-seek="0" class="on">① 代入</button></li>
+        <li><button type="button" data-seek="5">② 对比</button></li>
+        <li><button type="button" data-seek="14">③ 揭示</button></li>
+        <li><button type="button" data-seek="20">④ 反思</button></li>
+      </ol>
+
+      <div class="controls">
+        <button type="button" class="btn" id="btnPlay" aria-pressed="false">▶ 播放</button>
+        <button type="button" class="btn ghost" id="btnReplay">↺ 重播</button>
+        <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="播放进度">
+        <span class="time" id="timeTxt">0.0 / 24 秒</span>
+        <label>时长
+          <select id="dur" aria-label="短片时长">
+            <option value="15">15 秒</option>
+            <option value="20">20 秒</option>
+            <option value="24" selected>24 秒</option>
+            <option value="30">30 秒</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- 关闭动效时显示的静态卡片 -->
+    <div class="static" aria-label="动画的四幕静态卡片">
+      <article>
+        <h3>① 代入（0–5 秒）</h3>
+        <p><strong>拍花时，为什么后面变糊了？</strong></p>
+        <p class="note">画面：手机照片里，花很清楚。后面的树和山糊了。</p>
+      </article>
+      <article>
+        <h3>② 对比（5–14 秒）</h3>
+        <p><strong>景深是清楚的一段，不是糊的地方</strong></p>
+        <p class="note">画面：侧面图。花前后亮起橙色框，这是景深。光圈变小，框变长。红框圈住糊掉的背景，打✗。</p>
+      </article>
+      <article>
+        <h3>③ 揭示（14–20 秒）</h3>
+        <p><strong>景深＝对准处前后清楚的距离</strong></p>
+        <p class="note">屏幕上逐字出现：景深是照片里，对准的东西前后看着清楚的距离。</p>
+      </article>
+      <article>
+        <h3>④ 反思（20–24 秒）</h3>
+        <p><strong>人像照的景深，是深还是浅？</strong></p>
+        <p class="note">停下来想一想，再往下看。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 对比图 -->
+  <section aria-labelledby="h-cmp">
+    <h2 id="h-cmp">对比图：是 / 不是</h2>
+    <div class="cmp">
+      <figure class="yes">
+        <figcaption>✓ 是“景深”</figcaption>
+        <svg viewBox="0 0 400 200" role="img" aria-label="侧面图：相机对准中间的花，花前后清楚的一段被橙色框圈出，标为景深。">
+          <rect width="400" height="200" fill="#f8fafc"/>
+          <rect y="160" width="400" height="40" fill="#e7f3e2"/>
+          <use href="#cam" x="12" y="112"/>
+          <use href="#tree" x="120" y="160" filter="url(#softNear)"/>
+          <use href="#flw" x="210" y="110"/>
+          <use href="#mtn" x="342" y="160" filter="url(#softFar)"/>
+          <rect x="180" y="46" width="74" height="144" rx="8" fill="rgba(249,115,22,.18)" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <text x="217" y="34" class="lbl">景深（清楚范围）</text>
+          <text x="210" y="186" class="lbl2">对准处</text>
+        </svg>
+      </figure>
+      <figure class="no">
+        <figcaption>✗ 不是“景深”</figcaption>
+        <svg viewBox="0 0 400 200" role="img" aria-label="同样的侧面图，但橙色框圈的是后面糊掉的山，标为背景模糊，它不是景深。">
+          <rect width="400" height="200" fill="#f8fafc"/>
+          <rect y="160" width="400" height="40" fill="#e7f3e2"/>
+          <use href="#cam" x="12" y="112"/>
+          <use href="#tree" x="120" y="160" filter="url(#softNear)"/>
+          <use href="#flw" x="210" y="110"/>
+          <use href="#mtn" x="342" y="160" filter="url(#softFar)"/>
+          <rect x="288" y="46" width="108" height="144" rx="8" fill="rgba(249,115,22,.18)" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <text x="342" y="34" class="lbl">背景模糊</text>
+          <text x="210" y="186" class="lbl2">对准处</text>
+        </svg>
+      </figure>
+    </div>
+    <p class="diff">区别就在：左边圈的是清楚的那段。右边圈的是糊掉的背景，它在景深外面。</p>
+  </section>
+
+  <!-- 展开说明 / 比喻 / 误解 -->
+  <section aria-labelledby="h-more">
+    <h2 id="h-more">说得再清楚一点</h2>
+    <h3>展开说明</h3>
+    <p>相机一次只能对准一个距离。它前后还有一段，看着也够清楚，这段就是景深。</p>
+    <p><strong>特点一：</strong>它是一段范围，不是一个点。</p>
+    <p><strong>特点二：</strong>它会变长变短。光圈（镜头进光的孔）开得越大，景深越浅。浅，就是清楚的那段短。</p>
+    <p>手机人像模式把背景拍糊，就是在模仿浅景深。</p>
+
+    <h3>生活比喻</h3>
+    <p>景深像夜里手电筒照亮的一段路。那段看得清，前后看不清。</p>
+    <p class="note"><strong>这个比喻哪里不完全对：</strong>手电筒的光，边缘很明显。景深的边缘却是慢慢变糊的。而且，景深不是靠光照亮的。</p>
+
+    <h3>常见误解</h3>
+    <p>很多人以为，景深就是背景拍糊了。其实，景深说的是清楚的那一段。糊掉的地方，正好在景深外面。</p>
+  </section>
+
+  <!-- 反思小测 -->
+  <section aria-labelledby="h-quiz">
+    <h2 id="h-quiz">反思小测</h2>
+
+    <h3>1. 判断题</h3>
+    <p>小明给排队的 8 个同学拍照。从第 1 个到第 8 个，人都很清楚。</p>
+    <p>这段“从第 1 个到第 8 个都清楚”的距离，是不是景深？为什么？</p>
+    <div class="choices">
+      <button type="button" class="btn ghost judge" data-v="yes" aria-pressed="false">是景深</button>
+      <button type="button" class="btn ghost judge" data-v="no" aria-pressed="false">不是景深</button>
+    </div>
+    <div aria-live="polite">
+      <p id="judgeFb"></p>
+      <div class="ans" id="judgeAns" hidden>
+        <p><strong>答案：是。</strong></p>
+        <p>小明对准了队伍里的人。对准处前后，有一段看着清楚的距离，这就是景深。</p>
+        <p>这张照片清楚的一段很长，叫“景深深”。景深不一定要有模糊的背景。</p>
+      </div>
+    </div>
+
+    <h3>2. 用自己的话说</h3>
+    <label for="myWords">请补完：拍照时，景深就是……</label>
+    <textarea id="myWords" placeholder="拍照时，景深就是……"></textarea>
+    <p><button type="button" class="btn ghost" data-reveal="refAns" data-open="看参考说法" data-close="收起参考说法" aria-expanded="false" aria-controls="refAns">看参考说法</button></p>
+    <div class="ans" id="refAns" hidden>
+      <p>拍照时，景深就是镜头对准的东西前后，那段看起来还清楚的距离。光圈开大，这段会变短。</p>
+    </div>
+  </section>
+
+  <!-- 折叠区 -->
+  <section aria-labelledby="h-teacher">
+    <h2 id="h-teacher">老师用资料</h2>
+
+    <details>
+      <summary>AI 生图提示词（可替换对比图）</summary>
+      <h3>左图：是“景深”</h3>
+      <p>扁平插画风的侧面示意图，浅米色背景，配色柔和。画面左侧一台相机朝右。前方依次是：近处一棵小树、中间一朵红色小花、远处一座灰蓝色的山。小树和山的轮廓明显模糊，红花清晰锐利。红花前后有一段半透明的橙色竖框，框上方写“景深（清楚范围）”，花下方写“对准处”。不出现真人和人脸，不要其他文字。</p>
+      <h3>右图：不是“景深”</h3>
+      <p>与左图完全相同的扁平插画侧面示意图：相机、近处模糊的小树、中间清晰的红花、远处模糊的山，构图和配色都一样。唯一不同：半透明橙色竖框圈住的是远处模糊的山，框上方写“背景模糊”，花下方写“对准处”。不出现真人和人脸，不要其他文字。</p>
+    </details>
+
+    <details>
+      <summary>旁白稿（共 85 字，24 秒版）</summary>
+      <ol>
+        <li>0–5 秒：拍花的时候，为什么花很清楚，后面却糊了？</li>
+        <li>5–14 秒：花前后看着清楚的这一段，叫景深。光圈变小，它会变长。糊掉的背景，在景深外面。</li>
+        <li>14–20 秒：景深，就是照片里对准的东西前后，看着清楚的距离。</li>
+        <li>20–24 秒：想一想：手机人像照的景深，是深还是浅？</li>
+      </ol>
+      <p class="note">第 4 幕参考答案（老师用）：通常是浅景深，所以背景是糊的。</p>
+    </details>
+
+    <details>
+      <summary>教材原定义 / 权威说法</summary>
+      <p class="note">本次没有提供教材原定义。下面是摄影和光学里的通行说法，请按所用教材替换。</p>
+      <p>景深（depth of field）：镜头对准某一距离时，它前后一定范围内的景物，也能形成可以接受的清晰影像；这段前后都清晰的距离范围，叫景深。景深主要受光圈、镜头焦距和对焦距离影响：光圈越大、焦距越长、对焦越近，景深越浅（严格说还与“容许弥散圆”的大小有关）。</p>
+      <p class="note">页面里说的“看着清楚”，对应“可以接受的清晰”：严格说，只有对准的那一层最清楚。</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>提示：在绘画、舞台和电影美术里，“景深”有时也指画面前后的空间层次感。</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var BASE = 24; // 时间轴以 24 秒为基准，其他时长按比例缩放
+  var SUBS = [
+    '拍花时，为什么后面变糊了？',
+    '景深是清楚的一段，不是糊的地方',
+    '景深＝对准处前后清楚的距离',
+    '人像照的景深，是深还是浅？'
+  ];
+  var STARTS = [0, 5, 14, 20];
+  var DEF = '景深是照片里，对准的东西前后看着清楚的距离。';
+  var KS = DEF.indexOf('看着清楚的距离'), KE = KS + 7;
+
+  function $(id){ return document.getElementById(id); }
+  var els = {
+    s1:$('s1'), s2:$('s2'), ov3:$('ov3'), ov4:$('ov4'), q:$('qmark'),
+    bG:$('bandGood'), bGl:$('bandGoodLbl'), bB:$('bandBad'), bBl:$('bandBadLbl'),
+    ap:$('aperture'), apHole:$('apHole'), apTxt:$('apTxt'),
+    fgNear:$('fgNear'), fgFar:$('fgFar'), def:$('defText'), dots:$('thinkDots'),
+    sub:$('subtitle'), seek:$('seek'), time:$('timeTxt'),
+    play:$('btnPlay'), replay:$('btnReplay'), dur:$('dur'), stage:$('stage')
+  };
+  var pills = document.querySelectorAll('.pills button');
+
+  var D = 24, elapsed = 0, playing = false, last = null, rafId = 0;
+  var curScene = -1, lastN = -1, lastDots = -1;
+
+  function clamp(v,a,b){ return v < a ? a : (v > b ? b : v); }
+  function ease(t){ t = clamp(t,0,1); return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2; }
+  function seg(u,a,b,f){ if(u < a || u > b) return 0; return Math.min(1, (u-a)/f, (b-u)/f); }
+  function setOp(el,v){ el.style.opacity = v.toFixed(3); el.style.visibility = v > 0.001 ? 'visible' : 'hidden'; }
+
+  function renderDef(n){
+    var h = '';
+    for(var i = 0; i < n; i++){
+      var c = DEF.charAt(i);
+      h += (i >= KS && i < KE) ? '<span class="key">' + c + '</span>' : c;
+    }
+    if(n < DEF.length) h += '<span class="caret" aria-hidden="true">▍</span>';
+    els.def.innerHTML = h;
+  }
+
+  function render(u){
+    // 四幕淡入淡出
+    setOp(els.s1,  seg(u, -1,   5.2, .4));
+    setOp(els.s2,  seg(u, 4.8, 14.2, .4));
+    setOp(els.ov3, seg(u, 13.8, 20.2, .4));
+    setOp(els.ov4, seg(u, 19.8, 25,  .4));
+
+    // 第1幕：问号弹出
+    var k;
+    if(u < 1.2) k = 0;
+    else if(u < 1.6) k = (u - 1.2) / .4 * 1.2;
+    else if(u < 1.8) k = 1.2 - (u - 1.6) / .2 * .2;
+    else k = 1;
+    var bob = u > 1.8 ? Math.sin((u - 1.8) * 3) * 3 : 0;
+    els.q.setAttribute('transform', 'translate(322 ' + (104 + bob).toFixed(2) + ') scale(' + k.toFixed(3) + ')');
+
+    // 第2幕：清楚范围随光圈变化，再圈出“背景模糊”
+    var l = u - 5;
+    var grow = ease(l / .8);
+    var a;
+    if(l < 1.2) a = 1;
+    else if(l < 2.8) a = 1 - .85 * ease((l - 1.2) / 1.6);
+    else if(l < 3.4) a = .15;
+    else if(l < 4.4) a = .15 + .85 * ease((l - 3.4) / 1);
+    else a = 1;
+    var w = (50 + (1 - a) * 240) * grow;
+    var x = 210 - w / 3; // 前景深约占 1/3，后景深约占 2/3
+    els.bG.setAttribute('x', x.toFixed(2));
+    els.bG.setAttribute('width', Math.max(0, w).toFixed(2));
+    els.bGl.setAttribute('x', (x + w / 2).toFixed(2));
+    els.bGl.style.opacity = grow.toFixed(3);
+    els.apHole.setAttribute('r', (4 + 13 * a).toFixed(2));
+    els.apTxt.textContent = a > .55 ? '光圈大' : '光圈小';
+    els.ap.style.opacity = seg(l, .6, 4.9, .3).toFixed(3);
+    els.fgNear.setAttribute('stdDeviation', (.3 + 3.7 * a).toFixed(2));
+    els.fgFar.setAttribute('stdDeviation', (.3 + 4.5 * a).toFixed(2));
+    var r = ease((l - 4.8) / .6);
+    els.bB.setAttribute('width', (108 * r).toFixed(2));
+    els.bB.style.opacity = r > 0 ? '1' : '0';
+    els.bBl.style.opacity = ease((l - 5.3) / .5).toFixed(3);
+
+    // 第3幕：定义逐字出现
+    var n = Math.round(clamp((u - 14 - .3) / 3.6, 0, 1) * DEF.length);
+    if(n !== lastN){ lastN = n; renderDef(n); }
+
+    // 第4幕：想一想
+    var d = u < 20 ? 0 : (Math.floor((u - 20) * 2) % 4);
+    if(d !== lastDots){
+      lastDots = d;
+      var s = '想一想';
+      for(var i = 0; i < d; i++) s += ' ·';
+      els.dots.textContent = s;
+    }
+
+    // 字幕与幕次
+    var sc = u < 5 ? 0 : (u < 14 ? 1 : (u < 20 ? 2 : 3));
+    if(sc !== curScene){
+      curScene = sc;
+      els.sub.textContent = SUBS[sc];
+      for(var j = 0; j < pills.length; j++){
+        pills[j].classList.toggle('on', j === sc);
+        if(j === sc) pills[j].setAttribute('aria-current', 'step');
+        else pills[j].removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function update(){
+    var p = D ? elapsed / D : 0;
+    render(p * BASE);
+    els.seek.value = String(Math.round(p * 1000));
+    els.time.textContent = elapsed.toFixed(1) + ' / ' + D + ' 秒';
+  }
+
+  function tick(ts){
+    if(!playing){ rafId = 0; last = null; return; }
+    if(last === null) last = ts;
+    var dt = Math.min(.1, (ts - last) / 1000);
+    last = ts;
+    elapsed += dt;
+    if(elapsed >= D){ elapsed = D; update(); setPlaying(false); return; }
+    update();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function setPlaying(v){
+    playing = v;
+    els.play.textContent = v ? '⏸ 暂停' : '▶ 播放';
+    els.play.setAttribute('aria-pressed', v ? 'true' : 'false');
+    if(v){
+      if(rafId) cancelAnimationFrame(rafId);
+      last = null;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function togglePlay(){
+    if(playing){ setPlaying(false); }
+    else { if(elapsed >= D) elapsed = 0; update(); setPlaying(true); }
+  }
+
+  els.play.addEventListener('click', togglePlay);
+  els.replay.addEventListener('click', function(){ elapsed = 0; update(); setPlaying(true); });
+  els.seek.addEventListener('input', function(){ elapsed = Number(els.seek.value) / 1000 * D; update(); });
+  els.dur.addEventListener('change', function(){
+    var p = D ? elapsed / D : 0;
+    D = Number(els.dur.value);
+    elapsed = p * D;
+    update();
+  });
+  els.stage.addEventListener('keydown', function(e){
+    if(e.key === ' ' || e.key === 'Enter' || e.key === 'Spacebar'){ e.preventDefault(); togglePlay(); }
+  });
+  for(var i = 0; i < pills.length; i++){
+    pills[i].addEventListener('click', function(){
+      elapsed = Number(this.getAttribute('data-seek')) / BASE * D;
+      update();
+    });
+  }
+
+  // 尊重“减少动态效果”设置
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function applyRM(){
+    var rm = !!(mq && mq.matches);
+    document.body.classList.toggle('reduced', rm);
+    if(rm) setPlaying(false);
+  }
+  if(mq){
+    if(mq.addEventListener) mq.addEventListener('change', applyRM);
+    else if(mq.addListener) mq.addListener(applyRM);
+  }
+  applyRM();
+  update();
+  if(!(mq && mq.matches)) setPlaying(true);
+
+  // 判断题
+  var judges = document.querySelectorAll('.judge');
+  for(var m = 0; m < judges.length; m++){
+    judges[m].addEventListener('click', function(){
+      var ok = this.getAttribute('data-v') === 'yes';
+      $('judgeFb').textContent = ok ? '答对了！' : '再想想：景深不一定要有模糊的背景。';
+      $('judgeAns').hidden = false;
+      for(var t = 0; t < judges.length; t++){
+        judges[t].setAttribute('aria-pressed', judges[t] === this ? 'true' : 'false');
+      }
+    });
+  }
+
+  // 展开参考答案
+  var reveals = document.querySelectorAll('[data-reveal]');
+  for(var q = 0; q < reveals.length; q++){
+    reveals[q].addEventListener('click', function(){
+      var target = $(this.getAttribute('data-reveal'));
+      var open = target.hidden;
+      target.hidden = !open;
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      this.textContent = open ? this.getAttribute('data-close') : this.getAttribute('data-open');
+    });
+  }
+})();
+</script>
+</body>
+</html>
